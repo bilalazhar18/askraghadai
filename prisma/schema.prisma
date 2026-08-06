@@ -1,0 +1,167 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String         @id @default(cuid())
+  email         String         @unique
+  name          String?
+  passwordHash  String
+  role          String         @default("user")
+  region        String         @default("ksa")
+  // Bumped whenever the password changes. Session tokens carry the value they
+  // were issued with, so any token minted before a password change stops
+  // verifying — otherwise resetting a password (the first thing a compromised
+  // user does) left a stolen cookie valid for the rest of its 7 day life.
+  tokenVersion  Int            @default(0)
+  // What this shopper told the assistant about themselves — the categories
+  // they shop, the country they buy from, the budget they named. Saved from
+  // the chat when they accept the prompt at the end of a bundle, and read
+  // back into the assistant's context on later visits so a returning shopper
+  // does not start from nothing. Applied by scripts/migrate-user-preferences.
+  preferences   Json?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  conversations Conversation[]
+  passwordResetTokens PasswordResetToken[]
+}
+
+model PasswordResetToken {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([tokenHash])
+}
+
+model Product {
+  id              String   @id @default(cuid())
+  category        String
+  subcategory     String?
+  nameEn          String
+  nameAr          String
+  descriptionEn   String?
+  descriptionAr   String?
+  imageUrl        String?
+  price           Float?
+  currency        String   @default("SAR")
+  affiliateUrl    String?
+  discountCode    String?
+  targetCountries String?
+  tags            String?
+  bundleId        String?
+  itemRole        String   @default("main")
+  active          Boolean  @default(true)
+
+  /**
+   * Where this row came from: "sheet" for anything the client typed, or the
+   * affiliate network that supplied it ("admitad", "dcm", "travelpayouts").
+   *
+   * This is what makes the hybrid override layer possible. The client's
+   * requirement is absolute — a manual entry in the sheet must win over
+   * anything an API returns — and that is only enforceable if every row knows
+   * which of the two it is. Defaults to "sheet" so every existing row keeps
+   * its current authority without a migration.
+   */
+  source          String   @default("sheet")
+
+  /** The network's own id for this advertiser/offer, used to match on re-import. */
+  externalId      String?
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([category])
+  @@index([active])
+  @@index([bundleId])
+  @@index([source])
+  @@unique([source, externalId])
+}
+
+model Conversation {
+  id        String    @id @default(cuid())
+  title     String?
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages  Message[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role           String
+  content        String
+  createdAt      DateTime     @default(now())
+}
+
+model KnowledgeDocument {
+  id        String          @id @default(cuid())
+  title     String
+  filename  String
+  region    String?
+  category  String?
+  status    String          @default("pending")
+  chunks    DocumentChunk[]
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+}
+
+model DocumentChunk {
+  id         String            @id @default(cuid())
+  documentId String
+  document   KnowledgeDocument @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  content    String
+  chunkIndex Int
+  synonyms   String?
+  // Store embedding as JSON until pgvector is configured on production DB
+  embedding  String?
+  createdAt  DateTime          @default(now())
+
+  @@index([documentId])
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  message   String
+  createdAt DateTime @default(now())
+}
+
+model CategoryCard {
+  id             String   @id @default(cuid())
+  titleEn        String
+  titleAr        String
+  descriptionEn  String
+  descriptionAr  String
+  link           String
+  imageUrl       String
+  sortOrder      Int      @default(0)
+  active         Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([active, sortOrder])
+}
+
+// Generic key/value store for admin-editable text: homepage titles/subtitles,
+// static page content (About, Vision, Contact), and site-wide settings like
+// the support email. Falls back to the i18n JSON defaults when a key is unset.
+model SiteSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String
+  updatedAt DateTime @updatedAt
+}

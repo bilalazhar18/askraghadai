@@ -1,0 +1,18 @@
+{
+  "https://www.amazon.sa": "https://www.amazon.sa/s?k={q}",
+  "https://www.noon.com": "https://www.noon.com/saudi-en/search/?q={q}",
+  "https://www.namshi.com": "https://www.namshi.com/saudi-en/search/?q={q}",
+  "https://best.aliexpress.com": "https://best.aliexpress.com/ar/search?q={q}",
+  "https://en.bloomingdales.sa": "https://en.bloomingdales.sa/search?q={q}",
+  "https://eyewa.com": "https://eyewa.com/search?q={q}",
+  "https://www.patpat.com": "https://www.patpat.com/search?q={q}",
+  "https://www.nike.sa": "https://www.nike.sa/search?q={q}",
+  "https://ae.puma.com": "https://ae.puma.com/search?q={q}",
+  "https://ae.scotch-soda.com": "https://ae.scotch-soda.com/search?q={q}",
+  "https://dkny.com.kw": "https://dkny.com.kw/search?q={q}",
+  "https://mamasandpapas.ae": "https://mamasandpapas.ae/search?q={q}",
+  "https://www.stylewe.com": "https://www.stylewe.com/search?q={q}",
+  "https://noracora.com": "https://noracora.com/search?q={q}",
+  "https://metrobrazil.com": "https://metrobrazil.com/search?q={q}",
+  "https://www.thedealoutlet.com": "https://www.thedealoutlet.com/search?q={q}"
+}

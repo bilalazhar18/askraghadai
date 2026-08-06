@@ -1,0 +1,13 @@
+var R=require("../../../chunks/[turbopack]_runtime.js")("server/app/api/chat/route.js")
+R.c("server/chunks/[root-of-the-server]__1xf-0z_._.js")
+R.c("server/chunks/[root-of-the-server]__03har1p._.js")
+R.c("server/chunks/node_modules_next_dist_esm_build_templates_app-route_08plpdi.js")
+R.c("server/chunks/_10dii_u._.js")
+R.c("server/chunks/[root-of-the-server]__0xuaoik._.js")
+R.c("server/chunks/_0ykyv3h._.js")
+R.c("server/chunks/_1dk16sf._.js")
+R.c("server/chunks/_1ijlu1l._.js")
+R.c("server/chunks/src_lib_products_store_ts_1f4kbo8._.js")
+R.c("server/chunks/_next-internal_server_app_api_chat_route_actions_1d_pld-.js")
+R.m(99280)
+module.exports=R.m(99280).exports

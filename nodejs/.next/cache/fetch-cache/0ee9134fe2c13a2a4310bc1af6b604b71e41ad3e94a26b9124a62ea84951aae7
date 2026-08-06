@@ -1,0 +1,1 @@
+{"kind":"FETCH","data":{"headers":{"access-control-allow-origin":"*","content-length":"20","content-type":"application/json; charset=utf-8","date":"Tue, 04 Aug 2026 19:17:34 GMT","x-rl":"44","x-ttl":"60"},"body":"eyJjb3VudHJ5Q29kZSI6IlBLIn0=","status":200,"url":"http://ip-api.com/json/202.59.13.119?fields=countryCode"},"revalidate":3600,"tags":[]}

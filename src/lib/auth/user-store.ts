@@ -1,0 +1,93 @@
+import { randomBytes } from "crypto";
+import { getNeonSql } from "@/lib/db/neon-http";
+import type { ShopperPreferences } from "@/lib/auth/preferences";
+
+export type DbUser = {
+  id: string;
+  email: string;
+  name: string | null;
+  passwordHash: string;
+  role: string;
+  region: string;
+  tokenVersion: number;
+  preferences?: ShopperPreferences | null;
+};
+
+function cuidLike() {
+  return `c${randomBytes(12).toString("hex")}`;
+}
+
+function firstRow<T>(rows: unknown): T | null {
+  if (!Array.isArray(rows) || rows.length === 0) return null;
+  return rows[0] as T;
+}
+
+export async function findUserByEmail(email: string): Promise<DbUser | null> {
+  const sql = getNeonSql();
+  const rows = await sql`
+    SELECT id, email, name, "passwordHash", role, region, "tokenVersion", preferences
+    FROM "User"
+    WHERE email = ${email}
+    LIMIT 1
+  `;
+  return firstRow<DbUser>(rows);
+}
+
+export async function findUserById(id: string): Promise<DbUser | null> {
+  const sql = getNeonSql();
+  const rows = await sql`
+    SELECT id, email, name, "passwordHash", role, region, "tokenVersion", preferences
+    FROM "User"
+    WHERE id = ${id}
+    LIMIT 1
+  `;
+  return firstRow<DbUser>(rows);
+}
+
+export async function createUser(input: {
+  email: string;
+  passwordHash: string;
+  name: string | null;
+  /**
+   * Saved in the same statement as the account, not afterwards.
+   *
+   * The loyalty prompt creates the account *because* the shopper wanted their
+   * preferences kept; a second write that could fail on its own would lose
+   * exactly the thing they tapped for and leave a bare account behind.
+   */
+  preferences?: ShopperPreferences | null;
+}): Promise<DbUser> {
+  const sql = getNeonSql();
+  const id = cuidLike();
+  const preferences = input.preferences ? JSON.stringify(input.preferences) : null;
+  const rows = await sql`
+    INSERT INTO "User" (id, email, name, "passwordHash", role, region, preferences, "createdAt", "updatedAt")
+    VALUES (${id}, ${input.email}, ${input.name}, ${input.passwordHash}, 'user', 'ksa', ${preferences}::jsonb, NOW(), NOW())
+    RETURNING id, email, name, "passwordHash", role, region, "tokenVersion", preferences
+  `;
+  const user = firstRow<DbUser>(rows);
+  if (!user) throw new Error("Failed to create user");
+  return user;
+}
+
+/** Replaces the saved preferences wholesale — the client sends the full set. */
+export async function saveUserPreferences(
+  userId: string,
+  preferences: ShopperPreferences,
+): Promise<void> {
+  const sql = getNeonSql();
+  await sql`
+    UPDATE "User"
+    SET preferences = ${JSON.stringify(preferences)}::jsonb, "updatedAt" = NOW()
+    WHERE id = ${userId}
+  `;
+}
+
+export async function updateUserPassword(userId: string, passwordHash: string): Promise<void> {
+  const sql = getNeonSql();
+  await sql`
+    UPDATE "User"
+    SET "passwordHash" = ${passwordHash}, "tokenVersion" = "tokenVersion" + 1, "updatedAt" = NOW()
+    WHERE id = ${userId}
+  `;
+}

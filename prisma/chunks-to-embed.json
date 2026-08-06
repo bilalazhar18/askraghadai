@@ -1,0 +1,74 @@
+[
+  {
+    "id": "sample-kb-ar-chunk-0",
+    "content": "# Raghad AI — قاعدة المعرفة | Askraghadai.com\n\n## عن المنصة\n\nAskraghadai.com هي رفيقة الذكاء الاصطناعي للمرأة الخليجية العصرية. نغطي 6 قطاعات: الأزياء والعبايات، الجمال والعطور، العناية بالبشرة، ديكور المنزل والمطبخ، مستلزمات الأطفال، وتخطيط السفر.\n\n## الأزياء والعبايات\n\nنوفر توصيات للعبايات العصرية والأزياء المحتشمة. عند التوصية بمنتج، نذكر رابط المتجر وكود الخصم إن وجد.\nمثال: عباية كلاسيكية من متجر شي إن — كود خصم: RAGHAD15 — رابط: https://example.com/abaya\n\n## الجمال والعطور\n\nنوصي بعطور فاخرة ومستحضرات تجميل مناسبة للخليج. اسألي: \"وش أفضل عطر للمناسبات؟\" أو \"ابغى عطر يثبت بالحر\".\n\n## العناية بالبشرة\n\nنصائح للبشرة في مناخ الخليج الحار. منتجات واقي الشمس، الترطيب، والروتين اليومي.\n\n## ديكور المنزل والمطبخ",
+    "searchText": "# Raghad AI — قاعدة المعرفة | Askraghadai.com\n\n## عن المنصة\n\nAskraghadai.com هي رفيقة الذكاء الاصطناعي للمرأة الخليجية العصرية. نغطي 6 قطاعات: الأزياء والعبايات، الجمال والعطور، العناية بالبشرة، ديكور المنزل والمطبخ، مستلزمات الأطفال، وتخطيط السفر.\n\n## الأزياء والعبايات\n\nنوفر توصيات للعبايات العصرية والأزياء المحتشمة. عند التوصية بمنتج، نذكر رابط المتجر وكود الخصم إن وجد.\nمثال: عباية كلاسيكية من متجر شي إن — كود خصم: RAGHAD15 — رابط: https://example.com/abaya\n\n## الجمال والعطور\n\nنوصي بعطور فاخرة ومستحضرات تجميل مناسبة للخليج. اسألي: \"وش أفضل عطر للمناسبات؟\" أو \"ابغى عطر يثبت بالحر\".\n\n## العناية بالبشرة\n\nنصائح للبشرة في مناخ الخليج الحار. منتجات واقي الشمس، الترطيب، والروتين اليومي.\n\n## ديكور المنزل والمطبخ ما وش إيش ايش شنو إيه اريد ابغى أبغى عايز أبي",
+    "metadata": {
+      "source": "sample-kb-ar",
+      "region": "ksa",
+      "category": "general",
+      "chunkIndex": 0,
+      "synonyms": [
+        "ما",
+        "وش",
+        "إيش",
+        "ايش",
+        "شنو",
+        "إيه",
+        "اريد",
+        "ابغى",
+        "أبغى",
+        "عايز",
+        "أبي"
+      ]
+    }
+  },
+  {
+    "id": "sample-kb-ar-chunk-1",
+    "content": "اختيارات للديكور العصري والأدوات المنزلية. توصيات مع روابط الشراء وأكواد الخصم للشركاء.\n\n## مستلزمات الأطفال والرضع\n\nمنتجات موثوقة للأمهات: حفاضات، ملابس، أدوات رضاعة. إرشاد آمن ومخصص لمنطقة الخليج.\n\n## تخطيط السفر\n\nتخطيط رحلات ذكي: وجهات، حقائب، نصائح للسفر مع العائلة في الخليج وخارجه.\n\n## الدعم باللهجة\n\nيمكنك السؤال باللهجة السعودية: \"وش توصوني؟\" — \"إيش أفضل منتج؟\" — \"ابغى شي للبشرة\".\n\n## الشركاء والعمولات\n\nنعمل مع برامج affiliate مثل Admitad و DCMnetwork. كل توصية منتج تتضمن رابط المتجر وكود الخصم لتتبع العمولات.",
+    "searchText": "اختيارات للديكور العصري والأدوات المنزلية. توصيات مع روابط الشراء وأكواد الخصم للشركاء.\n\n## مستلزمات الأطفال والرضع\n\nمنتجات موثوقة للأمهات: حفاضات، ملابس، أدوات رضاعة. إرشاد آمن ومخصص لمنطقة الخليج.\n\n## تخطيط السفر\n\nتخطيط رحلات ذكي: وجهات، حقائب، نصائح للسفر مع العائلة في الخليج وخارجه.\n\n## الدعم باللهجة\n\nيمكنك السؤال باللهجة السعودية: \"وش توصوني؟\" — \"إيش أفضل منتج؟\" — \"ابغى شي للبشرة\".\n\n## الشركاء والعمولات\n\nنعمل مع برامج affiliate مثل Admitad و DCMnetwork. كل توصية منتج تتضمن رابط المتجر وكود الخصم لتتبع العمولات. ما وش إيش ايش شنو إيه اريد ابغى أبغى عايز أبي",
+    "metadata": {
+      "source": "sample-kb-ar",
+      "region": "ksa",
+      "category": "general",
+      "chunkIndex": 1,
+      "synonyms": [
+        "ما",
+        "وش",
+        "إيش",
+        "ايش",
+        "شنو",
+        "إيه",
+        "اريد",
+        "ابغى",
+        "أبغى",
+        "عايز",
+        "أبي"
+      ]
+    }
+  },
+  {
+    "id": "sample-kb-en-chunk-0",
+    "content": "# Raghad AI Knowledge Base | Askraghadai.com\n\n## About the Platform\n\nAskraghadai.com is the AI-powered companion for the modern Gulf woman across 6 sectors: Fashion & Abayas, Beauty & Scents, Skincare, Home Decor & Kitchen, Kids & Baby Essentials, and Smart Travel Planning.\n\n## Fashion & Abayas\n\nWe recommend modern modest fashion and abaya styles. Each product recommendation includes a store link and discount code when available.\nExample: Classic abaya from Shein — discount code: RAGHAD15 — link: https://example.com/abaya\n\n## Beauty & Scents\n\nLuxury perfume and makeup recommendations suited for the Gulf region. Ask about occasion scents, long-lasting fragrances, and halal beauty options.\n\n## Skincare",
+    "searchText": "# Raghad AI Knowledge Base | Askraghadai.com\n\n## About the Platform\n\nAskraghadai.com is the AI-powered companion for the modern Gulf woman across 6 sectors: Fashion & Abayas, Beauty & Scents, Skincare, Home Decor & Kitchen, Kids & Baby Essentials, and Smart Travel Planning.\n\n## Fashion & Abayas\n\nWe recommend modern modest fashion and abaya styles. Each product recommendation includes a store link and discount code when available.\nExample: Classic abaya from Shein — discount code: RAGHAD15 — link: https://example.com/abaya\n\n## Beauty & Scents\n\nLuxury perfume and makeup recommendations suited for the Gulf region. Ask about occasion scents, long-lasting fragrances, and halal beauty options.\n\n## Skincare",
+    "metadata": {
+      "source": "sample-kb-en",
+      "region": "ksa",
+      "category": "general",
+      "chunkIndex": 0,
+      "synonyms": []
+    }
+  },
+  {
+    "id": "sample-kb-en-chunk-1",
+    "content": "Skincare advice for hot Gulf climate: SPF, hydration routines, and product recommendations for sensitive skin.\n\n## Home Decor & Kitchen\n\nCurated home decor and kitchen essentials with affiliate store links and discount codes for partner tracking.\n\n## Kids & Baby Essentials\n\nTrusted product guidance for mothers: diapers, clothing, feeding accessories — tailored for Gulf families.\n\n## Smart Travel Planning\n\nAI-assisted travel tips, packing lists, family-friendly destinations in the Gulf and abroad.\n\n## Dialect Support\n\nUsers can ask in Saudi dialect — the system maps local terms to formal knowledge for accurate answers.\n\n## Affiliate Partners\n\nWe integrate with Admitad, Impact, and DCMnetwork. Every product recommendation includes store links and discount codes for commission tracking.",
+    "searchText": "Skincare advice for hot Gulf climate: SPF, hydration routines, and product recommendations for sensitive skin.\n\n## Home Decor & Kitchen\n\nCurated home decor and kitchen essentials with affiliate store links and discount codes for partner tracking.\n\n## Kids & Baby Essentials\n\nTrusted product guidance for mothers: diapers, clothing, feeding accessories — tailored for Gulf families.\n\n## Smart Travel Planning\n\nAI-assisted travel tips, packing lists, family-friendly destinations in the Gulf and abroad.\n\n## Dialect Support\n\nUsers can ask in Saudi dialect — the system maps local terms to formal knowledge for accurate answers.\n\n## Affiliate Partners\n\nWe integrate with Admitad, Impact, and DCMnetwork. Every product recommendation includes store links and discount codes for commission tracking.",
+    "metadata": {
+      "source": "sample-kb-en",
+      "region": "ksa",
+      "category": "general",
+      "chunkIndex": 1,
+      "synonyms": []
+    }
+  }
+]
