@@ -6,8 +6,19 @@ neonConfig.poolQueryViaFetch = true;
 let sql: ReturnType<typeof neon> | null = null;
 let cachedUrl = "";
 
+import { prisma } from "@/lib/db/prisma";
+
 export function getNeonSql() {
   const url = getDatabaseUrl();
+  const isLocal = url.includes("localhost") || url.includes("127.0.0.1");
+  
+  if (isLocal) {
+    // Mock the Neon sql tag using Prisma's $queryRaw tag for local dev
+    return ((strings: TemplateStringsArray, ...values: any[]) => {
+       return prisma.$queryRaw(strings, ...values);
+    }) as any;
+  }
+
   if (!sql || cachedUrl !== url) {
     sql = neon(url);
     cachedUrl = url;

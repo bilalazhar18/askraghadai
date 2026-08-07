@@ -20,7 +20,7 @@ export function ProductCard({ item }: { item: ProductCardItem }) {
   const description = locale === "ar" ? item.descriptionAr : item.descriptionEn;
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border border-[#ddd0b8]/60 bg-white/80 shadow-sm backdrop-blur transition hover:shadow-md">
+    <article className="flex flex-col overflow-hidden rounded-2xl border border-[#ddd0b8]/60 bg-[#fdfaf5] shadow-sm backdrop-blur transition hover:shadow-md">
       {item.imageUrl ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img

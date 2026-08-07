@@ -43,6 +43,10 @@ function applySettingOverrides(
 
   if (val("hero.title")) next.hero.taglineShort = val("hero.title")!;
   if (val("hero.subtitle")) next.hero.subtitle = val("hero.subtitle")!;
+  if (val("cards.title")) next.cards.title = val("cards.title")!;
+  if (val("cards.subtitle")) next.cards.subtitle = val("cards.subtitle")!;
+  if (val("faq.title")) next.faq.title = val("faq.title")!;
+  if (val("faq.subtitle")) next.faq.subtitle = val("faq.subtitle")!;
   if (val("about.subtitle")) next.about.subtitle = val("about.subtitle")!;
   if (val("about.introBody")) next.about.introBody = val("about.introBody")!;
   if (val("about.missionBody")) next.about.missionBody = val("about.missionBody")!;

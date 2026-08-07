@@ -5,6 +5,8 @@ import { ServiceCardsSection } from "@/components/cards/ServiceCardsSection";
 import { FaqSection } from "@/components/home/FaqSection";
 import { Footer } from "@/components/layout/Footer";
 
+import { AboutVisionSection } from "@/components/home/AboutVisionSection";
+
 export default function HomePage() {
   return (
     <>
@@ -12,6 +14,7 @@ export default function HomePage() {
       <div id="categories" className="bg-[#f3ece0] pb-4">
         <ServiceCardsSection />
       </div>
+      <AboutVisionSection />
       <div className="bg-[#f3ece0] pb-12">
         <FaqSection />
       </div>
