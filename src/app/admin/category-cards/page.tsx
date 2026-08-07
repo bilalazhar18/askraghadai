@@ -77,6 +77,30 @@ export default function AdminCategoryCardsPage() {
     load();
   };
 
+  const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    try {
+      const res = await fetch("/api/admin/upload", {
+        method: "POST",
+        body: formData,
+      });
+      const data = await res.json();
+      if (data.success && data.url) {
+        setForm((prev) => ({ ...prev, imageUrl: data.url }));
+      } else {
+        alert("Upload failed.");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Error uploading file.");
+    }
+  };
+
   const startEdit = (card: CategoryCard) => {
     setEditingId(card.id);
     setForm({
@@ -143,13 +167,24 @@ export default function AdminCategoryCardsPage() {
             className="luxury-input"
             required
           />
-          <input
-            placeholder={messages.admin.imageUrl}
-            value={form.imageUrl}
-            onChange={(e) => setForm({ ...form, imageUrl: e.target.value })}
-            className="luxury-input"
-            required
-          />
+          <div className="flex gap-2">
+            <input
+              placeholder={messages.admin.imageUrl}
+              value={form.imageUrl}
+              onChange={(e) => setForm({ ...form, imageUrl: e.target.value })}
+              className="luxury-input flex-1"
+              required
+            />
+            <label className="luxury-btn flex cursor-pointer items-center justify-center whitespace-nowrap">
+              Upload
+              <input
+                type="file"
+                className="hidden"
+                accept="image/*"
+                onChange={handleUpload}
+              />
+            </label>
+          </div>
           <input
             placeholder={messages.admin.sortOrder}
             value={form.sortOrder}

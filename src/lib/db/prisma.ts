@@ -12,6 +12,14 @@ const globalForPrisma = globalThis as unknown as {
 
 function createPrismaClient() {
   const connectionString = getDatabaseUrl();
+  const isLocal = connectionString.includes("localhost") || connectionString.includes("127.0.0.1");
+
+  if (isLocal) {
+    return new PrismaClient({
+      log: process.env.NODE_ENV === "development" ? ["error", "warn"] : ["error"],
+    });
+  }
+
   const adapter = new PrismaNeon({ connectionString });
   return new PrismaClient({
     adapter,

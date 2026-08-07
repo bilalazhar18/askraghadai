@@ -114,10 +114,13 @@ export default async function RootLayout({
           a chance to follow a partner link. async keeps it off the critical
           path.
         */}
-        <script async src={TRAVELPAYOUTS_SCRIPT_SRC} />
+        {process.env.NODE_ENV === "production" && (
+          <script async src={TRAVELPAYOUTS_SCRIPT_SRC} />
+        )}
       </head>
       <body
         className={`${inter.variable} ${notoArabic.variable} ${cormorant.variable} min-h-full flex flex-col font-sans antialiased`}
+        suppressHydrationWarning
       >
         {/* Server-rendered for Impact crawler (screen-reader only) */}
         <p className="sr-only-crawler">{IMPACT_VERIFICATION_TEXT}</p>

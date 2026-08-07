@@ -13,6 +13,10 @@ function buildFields() {
   return [
     { key: "hero.title", section: "heroSection", label: "Title / Tagline", defaultEn: en.hero.taglineShort, defaultAr: ar.hero.taglineShort },
     { key: "hero.subtitle", section: "heroSection", label: "Subtitle", defaultEn: en.hero.subtitle, defaultAr: ar.hero.subtitle, multiline: true },
+    { key: "cards.title", section: "heroSection", label: "Cards Section Title", defaultEn: en.cards.title, defaultAr: ar.cards.title },
+    { key: "cards.subtitle", section: "heroSection", label: "Cards Section Subtitle", defaultEn: en.cards.subtitle, defaultAr: ar.cards.subtitle, multiline: true },
+    { key: "faq.title", section: "heroSection", label: "FAQ Section Title", defaultEn: en.faq.title, defaultAr: ar.faq.title },
+    { key: "faq.subtitle", section: "heroSection", label: "FAQ Section Subtitle", defaultEn: en.faq.subtitle, defaultAr: ar.faq.subtitle, multiline: true },
     { key: "about.subtitle", section: "aboutSection", label: "Subtitle", defaultEn: en.about.subtitle, defaultAr: ar.about.subtitle, multiline: true },
     { key: "about.introBody", section: "aboutSection", label: "Intro text", defaultEn: en.about.introBody, defaultAr: ar.about.introBody, multiline: true },
     { key: "about.missionBody", section: "aboutSection", label: "Mission text", defaultEn: en.about.missionBody, defaultAr: ar.about.missionBody, multiline: true },
