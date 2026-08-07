@@ -151,7 +151,10 @@
     "faqAnswerAr": "Answer (Arabic)",
     "addFaq": "Add FAQ",
     "syncToKnowledge": "Sync to Knowledge Base",
-    "download": "Download"
+    "download": "Download",
+    "aiChatsDesc": "View and manage AI conversation histories.",
+    "personalSettings": "Personal Settings",
+    "personalSettingsDesc": "Manage your account security and preferences."
   },
   "auth": {
     "tabsLabel": "Authentication options",

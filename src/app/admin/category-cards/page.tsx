@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { AppShell } from "@/components/layout/AppShell";
+
 import { useApp } from "@/components/providers/AppProviders";
 
 type CategoryCard = {
@@ -121,7 +121,7 @@ export default function AdminCategoryCardsPage() {
   };
 
   return (
-    <AppShell>
+    <>
       <div className="luxury-page mx-auto max-w-4xl px-4 py-10">
         <Link href="/admin" className="text-sm text-[#2c6e55] hover:underline">
           ← {messages.admin.title}
@@ -240,6 +240,6 @@ export default function AdminCategoryCardsPage() {
           ))}
         </ul>
       </div>
-    </AppShell>
+    </>
   );
 }

@@ -58,6 +58,12 @@ function applySettingOverrides(
   if (val("vision.promiseTitle")) next.vision.promiseTitle = val("vision.promiseTitle")!;
   if (val("vision.promiseBody")) next.vision.promiseBody = val("vision.promiseBody")!;
   if (val("contact.subtitle")) next.contact.subtitle = val("contact.subtitle")!;
+  if (val("legal.disclaimer.title")) next.legal.disclaimer.title = val("legal.disclaimer.title")!;
+  if (val("legal.disclaimer.body")) next.legal.disclaimer.body = val("legal.disclaimer.body")!;
+  if (val("legal.privacy.title")) next.legal.privacy.title = val("legal.privacy.title")!;
+  if (val("legal.privacy.body")) next.legal.privacy.body = val("legal.privacy.body")!;
+  if (val("legal.terms.title")) next.legal.terms.title = val("legal.terms.title")!;
+  if (val("legal.terms.body")) next.legal.terms.body = val("legal.terms.body")!;
   if (overrides["support.email"]) next.contact.supportEmail = overrides["support.email"];
 
   return next;
