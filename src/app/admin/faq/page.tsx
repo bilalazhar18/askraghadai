@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { AppShell } from "@/components/layout/AppShell";
+
 import { useApp } from "@/components/providers/AppProviders";
 import { parseFaqContent, buildFaqContent } from "@/lib/faq/parse";
 
@@ -100,7 +100,7 @@ export default function AdminFaqPage() {
   };
 
   return (
-    <AppShell>
+    <>
       <div className="luxury-page mx-auto max-w-3xl px-4 py-10">
         <Link href="/admin" className="text-sm text-[#2c6e55] hover:underline">
           ← {messages.admin.title}
@@ -181,6 +181,6 @@ export default function AdminFaqPage() {
           ))}
         </ul>
       </div>
-    </AppShell>
+    </>
   );
 }

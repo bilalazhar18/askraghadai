@@ -150,8 +150,11 @@
     "faqAnswerEn": "الإجابة بالإنجليزية",
     "faqAnswerAr": "الإجابة بالعربية",
     "addFaq": "إضافة سؤال",
-    "syncToKnowledge": "مزامنة مع قاعدة المعرفة",
-    "download": "تنزيل"
+    "syncToKnowledge": "مزامنة إلى قاعدة المعرفة",
+    "download": "تنزيل",
+    "aiChatsDesc": "عرض وإدارة سجل محادثات الذكاء الاصطناعي.",
+    "personalSettings": "الإعدادات الشخصية",
+    "personalSettingsDesc": "إدارة أمان حسابك وتفضيلاتك."
   },
   "auth": {
     "tabsLabel": "خيارات تسجيل الدخول",
