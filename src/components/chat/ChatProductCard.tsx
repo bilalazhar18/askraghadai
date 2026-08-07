@@ -74,6 +74,9 @@ export function ChatProductCard({ product }: { product: ChatProduct }) {
         {product.storeName ? (
           <p className="mt-0.5 text-xs font-medium leading-snug text-[#4f5f56] break-words">{product.storeName}</p>
         ) : null}
+        {product.price != null ? (
+          <p className="mt-1 text-xs font-bold text-[#2c6e55]">{product.price} {product.currency}</p>
+        ) : null}
       </div>
 
       {/* The action, and nothing else.

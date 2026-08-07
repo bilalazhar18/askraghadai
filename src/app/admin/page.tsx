@@ -89,12 +89,6 @@ export default function AdminPage() {
           <h1 className="font-serif text-2xl tracking-wide text-[#2c3e35]">{messages.admin.title}</h1>
           <p className="mt-2 text-sm text-[#7a8b82]">{messages.admin.subtitle}</p>
         </div>
-        <div className="text-end">
-          <button type="button" onClick={syncNow} disabled={syncing} className="luxury-btn py-2 px-6">
-            {syncing ? messages.admin.syncing : messages.admin.syncNow}
-          </button>
-          {syncMessage && <p className="mt-2 text-xs text-[#2c6e55]">{syncMessage}</p>}
-        </div>
       </div>
 
       {stats && (

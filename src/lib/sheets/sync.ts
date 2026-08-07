@@ -417,9 +417,8 @@ export async function pullProductsFromSheet() {
   let deactivated = 0;
   if (rows.length > 0 && map.dbId !== undefined) {
     deactivated = (
-      await prisma.product.updateMany({
-        where: { active: true, source: "sheet", id: { notIn: syncedIds } },
-        data: { active: false },
+      await prisma.product.deleteMany({
+        where: { source: "sheet", id: { notIn: syncedIds } },
       })
     ).count;
   }
