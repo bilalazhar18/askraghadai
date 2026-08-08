@@ -14,7 +14,7 @@ function FaqItem({ q, a }: { q: string; a: string }) {
         aria-expanded={open}
         className="flex w-full items-center justify-between gap-4 px-5 py-4 text-start"
       >
-        <span className="font-serif text-base font-semibold tracking-wide text-[#24332c] sm:text-[1.02rem]">{q}</span>
+        <span className="font-serif text-[1.1rem] font-bold tracking-wide text-[#24332c] sm:text-[1.2rem]">{q}</span>
         <svg
           className={`h-5 w-5 shrink-0 text-[#c9a962] transition-transform duration-300 ${open ? "rotate-180" : ""}`}
           fill="none"

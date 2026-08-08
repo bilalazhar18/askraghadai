@@ -265,7 +265,7 @@ export function ChatPanel() {
             type="button"
             onClick={() => void exportPdf()}
             disabled={exportingPdf}
-            className="luxury-card luxury-muted shrink-0 px-3 py-2 text-base transition hover:bg-white disabled:opacity-60"
+            className="luxury-card luxury-muted shrink-0 px-3 py-2 text-base transition hover:bg-white active:scale-95 disabled:opacity-60 disabled:active:scale-100"
           >
             {exportingPdf ? messages.chat.exportingPdf : messages.chat.exportPdf}
           </button>
@@ -439,7 +439,7 @@ export function ChatPanel() {
           <button
             type="submit"
             disabled={loading}
-            className="shrink-0 rounded-full bg-gradient-to-b from-[#2c6e55] to-[#1f5240] px-5 py-2.5 text-base font-semibold text-white shadow-[0_2px_10px_rgba(31,82,64,0.4)] transition hover:from-[#337d61] hover:to-[#24614b] disabled:opacity-50"
+            className="shrink-0 rounded-full bg-gradient-to-b from-[#2c6e55] to-[#1f5240] px-5 py-2.5 text-base font-semibold text-white shadow-[0_2px_10px_rgba(31,82,64,0.4)] transition hover:from-[#337d61] hover:to-[#24614b] active:scale-95 disabled:opacity-50 disabled:active:scale-100"
           >
             {loading ? "..." : messages.chat.send}
           </button>

@@ -441,7 +441,7 @@ export async function pullProductsFromSheet() {
     deactivated,
     total: rows.length,
     linkedBack: map.dbId !== undefined,
-    embedded: "pending",
+    embedded: 0,
   };
 }
 

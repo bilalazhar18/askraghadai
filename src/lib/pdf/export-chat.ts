@@ -73,17 +73,60 @@ function renderMessage(
   const lines = clean.split("\n");
   const bodyHtml = lines
     .map((raw) => {
-      const line = raw.replace(/^\s*[-*]\s+/, "\u2022 ");
-      if (line.trim() === "") return '<div style="height:8px"></div>';
-      const isHeading = /\*\*/.test(raw) && raw.trim().startsWith("**");
-      const weight = isHeading ? "font-weight:700;" : "font-weight:500;";
-      return `<div dir="${dir}" lang="${isRtl ? "ar" : "en"}" style="margin:0 0 4px 0;letter-spacing:0;word-spacing:normal;white-space:pre-wrap;${weight};direction:${dir};text-align:${align};font-family:${PDF_FONT};">${renderInline(line)}</div>`;
+      const trimmed = raw.trim();
+      if (trimmed === "") return '<div style="height:14px"></div>';
+      
+      const isHeading1 = /^#{1,2}\s+/.test(trimmed);
+      const isHeading2 = /^###\s+/.test(trimmed);
+      const isBullet = /^[-*•]\s+/.test(trimmed);
+      const isNumber = /^\d+\.\s+/.test(trimmed);
+      const isBoldNumbered = /^\*\*\d+\.\s+(.+?)\*\*\s*$/.test(trimmed);
+      
+      // Determine base styling
+      let weight = "500";
+      let fontSize = "16px";
+      let margin = "6px 0 10px 0";
+      let color = "#24332c";
+      let paddingStr = "";
+      
+      let lineText = raw;
+
+      if (isHeading1) {
+        weight = "700";
+        fontSize = "22px";
+        margin = "20px 0 12px 0";
+        color = "#1f5240";
+        lineText = trimmed.replace(/^#{1,2}\s+/, "");
+      } else if (isHeading2) {
+        weight = "700";
+        fontSize = "18px";
+        margin = "16px 0 8px 0";
+        color = "#1f5240";
+        lineText = trimmed.replace(/^###\s+/, "");
+      } else if (isBoldNumbered) {
+        margin = "14px 0 6px 0";
+      } else if (isBullet || isNumber) {
+        // Replace dashes/stars with bullets, except numbers
+        if (isBullet) {
+          lineText = trimmed.replace(/^[-*]\s+/, "\u2022 ");
+        }
+        margin = "4px 0";
+        paddingStr = isRtl ? "padding-right:24px;" : "padding-left:24px;";
+      }
+
+      const isHeading = isHeading1 || isHeading2;
+      const finalWeight = isHeading ? `font-weight:${weight};` : `font-weight:${weight};`;
+      const finalFontSize = `font-size:${fontSize};`;
+      const finalColor = `color:${color};`;
+      const finalMargin = `margin:${margin};`;
+      
+      return `<div dir="${dir}" lang="${isRtl ? "ar" : "en"}" style="${finalMargin}${paddingStr}letter-spacing:0;word-spacing:normal;white-space:pre-wrap;${finalWeight}${finalFontSize}${finalColor}direction:${dir};text-align:${align};font-family:${PDF_FONT};">${renderInline(lineText)}</div>`;
     })
     .join("");
 
   return `
-    <div dir="${dir}" lang="${isRtl ? "ar" : "en"}" style="direction:${dir};text-align:${align};background:${bg};border:1px solid ${border};border-radius:14px;padding:16px 20px;margin:0 0 16px 0;box-shadow:0 1px 2px rgba(0,0,0,0.04);font-family:${PDF_FONT};letter-spacing:0;">
-      <div dir="${dir}" style="direction:${dir};text-align:${align};font-size:13px;font-weight:700;letter-spacing:0;word-spacing:normal;color:${labelColor};margin:0 0 8px 0;font-family:${PDF_FONT};">${escapeHtml(label)}</div>
+    <div dir="${dir}" lang="${isRtl ? "ar" : "en"}" style="direction:${dir};text-align:${align};background:${bg};border:1px solid ${border};border-radius:14px;padding:20px 24px;margin:0 0 24px 0;box-shadow:0 1px 3px rgba(0,0,0,0.05);font-family:${PDF_FONT};letter-spacing:0;">
+      <div dir="${dir}" style="direction:${dir};text-align:${align};font-size:14px;font-weight:700;letter-spacing:0;word-spacing:normal;color:${labelColor};margin:0 0 12px 0;font-family:${PDF_FONT};">${escapeHtml(label)}</div>
       <div dir="${dir}" style="direction:${dir};text-align:${align};font-size:16px;line-height:1.95;letter-spacing:0;word-spacing:normal;color:#24332c;font-weight:500;font-family:${PDF_FONT};">${bodyHtml}</div>
     </div>`;
 }

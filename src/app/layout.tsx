@@ -13,6 +13,7 @@ import {
   TRAVELPAYOUTS_SCRIPT_SRC,
 } from "@/lib/affiliate-verification";
 import { LOCALE_COOKIE, dirFromLocale, parseLocale } from "@/lib/i18n/locale";
+import { getAllSettings } from "@/lib/settings/store";
 import "./globals.css";
 
 const inter = Inter({
@@ -93,6 +94,7 @@ export default async function RootLayout({
   const cookieStore = await cookies();
   const locale = parseLocale(cookieStore.get(LOCALE_COOKIE)?.value);
   const dir = dirFromLocale(locale);
+  const settings = await getAllSettings();
 
   return (
     <html lang={locale} dir={dir} className="h-full" suppressHydrationWarning>
@@ -124,7 +126,7 @@ export default async function RootLayout({
       >
         {/* Server-rendered for Impact crawler (screen-reader only) */}
         <p className="sr-only-crawler">{IMPACT_VERIFICATION_TEXT}</p>
-        <AppProviders initialLocale={locale}>
+        <AppProviders initialLocale={locale} initialSettings={settings}>
           <AuthProvider>{children}</AuthProvider>
         </AppProviders>
       </body>
