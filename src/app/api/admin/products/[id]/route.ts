@@ -70,23 +70,3 @@ export async function PUT(request: Request, { params }: Params) {
   }
 }
 
-export async function DELETE(_request: Request, { params }: Params) {
-  const admin = await getAdminUser();
-  if (!admin) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-
-  const { id } = await params;
-  try {
-    await prisma.product.delete({ where: { id } });
-    invalidateCatalogCache();
-    await removeProductEmbedding(id).catch((embedError) =>
-      console.error("[admin/products] embed cleanup", embedError),
-    );
-    return NextResponse.json({ ok: true });
-  } catch (error) {
-    if ((error as { code?: string }).code === "P2025") {
-      return NextResponse.json({ error: "Product not found" }, { status: 404 });
-    }
-    console.error("[admin/products] delete", error);
-    return NextResponse.json({ error: "Could not delete product" }, { status: 500 });
-  }
-}

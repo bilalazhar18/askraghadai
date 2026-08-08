@@ -431,9 +431,8 @@ export async function pullProductsFromSheet() {
   // and a partner edited in the sheet is searchable by its new wording
   // immediately, not at the next deploy.
   invalidateCatalogCache();
-  const embedding = await syncProductEmbeddings().catch((error) => {
+  syncProductEmbeddings().catch((error) => {
     console.error("[sheets] embedding refresh failed", error);
-    return { embedded: 0, skipped: 0, removed: 0, ok: false, error: "embedding refresh failed" };
   });
 
   return {
@@ -442,8 +441,7 @@ export async function pullProductsFromSheet() {
     deactivated,
     total: rows.length,
     linkedBack: map.dbId !== undefined,
-    embedded: embedding.embedded,
-    embeddingError: embedding.ok ? undefined : embedding.error,
+    embedded: "pending",
   };
 }
 

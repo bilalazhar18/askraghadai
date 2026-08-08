@@ -9,7 +9,7 @@ export async function GET() {
   const [users, products, messages, categoryCards, lastProductSync] = await Promise.all([
     prisma.user.count(),
     prisma.product.count(),
-    prisma.contactMessage.count(),
+    prisma.contactMessage.count({ where: { isRead: false } }),
     prisma.categoryCard.count(),
     prisma.product.findFirst({ orderBy: { updatedAt: "desc" }, select: { updatedAt: true } }),
   ]);

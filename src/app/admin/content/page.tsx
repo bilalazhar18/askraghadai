@@ -13,17 +13,24 @@ function buildFields() {
     // Homepage
     { key: "hero.title", section: "heroSection", tab: "Homepage", label: "Title / Tagline", defaultEn: en.hero.taglineShort, defaultAr: ar.hero.taglineShort },
     { key: "hero.subtitle", section: "heroSection", tab: "Homepage", label: "Subtitle", defaultEn: en.hero.subtitle, defaultAr: ar.hero.subtitle, multiline: true },
+    { key: "hero.domain", section: "heroSection", tab: "Homepage", label: "Domain Tagline", defaultEn: en.hero.domain, defaultAr: ar.hero.domain },
+    { key: "hero.searchPlaceholder", section: "heroSection", tab: "Homepage", label: "Search Placeholder", defaultEn: en.hero.searchPlaceholder, defaultAr: ar.hero.searchPlaceholder },
+    { key: "hero.searchButton", section: "heroSection", tab: "Homepage", label: "Search Button", defaultEn: en.hero.searchButton, defaultAr: ar.hero.searchButton },
     { key: "cards.title", section: "heroSection", tab: "Homepage", label: "Cards Section Title", defaultEn: en.cards.title, defaultAr: ar.cards.title },
     { key: "cards.subtitle", section: "heroSection", tab: "Homepage", label: "Cards Section Subtitle", defaultEn: en.cards.subtitle, defaultAr: ar.cards.subtitle, multiline: true },
     { key: "faq.title", section: "heroSection", tab: "Homepage", label: "FAQ Section Title", defaultEn: en.faq.title, defaultAr: ar.faq.title },
     { key: "faq.subtitle", section: "heroSection", tab: "Homepage", label: "FAQ Section Subtitle", defaultEn: en.faq.subtitle, defaultAr: ar.faq.subtitle, multiline: true },
     
     // About Us
+    { key: "about.title", section: "aboutSection", tab: "About Us", label: "Section Title", defaultEn: en.about.title, defaultAr: ar.about.title },
     { key: "about.subtitle", section: "aboutSection", tab: "About Us", label: "Subtitle", defaultEn: en.about.subtitle, defaultAr: ar.about.subtitle, multiline: true },
+    { key: "about.introTitle", section: "aboutSection", tab: "About Us", label: "Intro Title", defaultEn: en.about.introTitle, defaultAr: ar.about.introTitle },
     { key: "about.introBody", section: "aboutSection", tab: "About Us", label: "Intro text", defaultEn: en.about.introBody, defaultAr: ar.about.introBody, multiline: true },
+    { key: "about.missionTitle", section: "aboutSection", tab: "About Us", label: "Mission Title", defaultEn: en.about.missionTitle, defaultAr: ar.about.missionTitle },
     { key: "about.missionBody", section: "aboutSection", tab: "About Us", label: "Mission text", defaultEn: en.about.missionBody, defaultAr: ar.about.missionBody, multiline: true },
     
     // Our Vision
+    { key: "vision.title", section: "visionSection", tab: "Our Vision", label: "Section Title", defaultEn: en.vision.title, defaultAr: ar.vision.title },
     { key: "vision.subtitle", section: "visionSection", tab: "Our Vision", label: "Subtitle", defaultEn: en.vision.subtitle, defaultAr: ar.vision.subtitle, multiline: true },
     { key: "vision.leadTitle", section: "visionSection", tab: "Our Vision", label: "Block 1 title (Where we are heading)", defaultEn: en.vision.leadTitle, defaultAr: ar.vision.leadTitle },
     { key: "vision.leadBody", section: "visionSection", tab: "Our Vision", label: "Block 1 text (Where we are heading)", defaultEn: en.vision.leadBody, defaultAr: ar.vision.leadBody, multiline: true },

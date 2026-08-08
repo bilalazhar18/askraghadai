@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { getAdminUser } from "@/lib/auth/admin";
 import { getAllSettings, setSettings } from "@/lib/settings/store";
 
@@ -22,5 +23,6 @@ export async function POST(request: Request) {
   }
 
   await setSettings(clean);
+  revalidatePath("/");
   return NextResponse.json({ ok: true });
 }

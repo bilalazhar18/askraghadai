@@ -50,7 +50,10 @@ function ExternalIcon() {
 
 export function ChatProductCard({ product }: { product: ChatProduct }) {
   const { messages } = useApp();
-  const href = product.affiliateUrl;
+  let href = product.affiliateUrl;
+  if (href && !/^https?:\/\//i.test(href)) {
+    href = `https://${href}`;
+  }
   const isTravel = product.category === "travel";
   const actionLabel = isTravel ? messages.products.bookNow : messages.products.shopNow;
 
