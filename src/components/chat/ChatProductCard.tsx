@@ -90,7 +90,7 @@ export function ChatProductCard({ product }: { product: ChatProduct }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={product.storeName ? `${actionLabel}: ${product.name} — ${product.storeName}` : `${actionLabel}: ${product.name}`}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#2c6e55] to-[#1f5240] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:from-[#2f7a5e] hover:to-[#24614b] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a962] active:translate-y-px"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#2c6e55] to-[#1f5240] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:from-[#2f7a5e] hover:to-[#24614b] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a962] active:scale-[0.98]"
           >
             <span className="shrink-0">{isTravel ? <BookingIcon /> : <BagIcon />}</span>
             <span className="min-w-0 text-center break-words">{actionLabel}</span>

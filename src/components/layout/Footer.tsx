@@ -25,10 +25,10 @@ export function Footer() {
           <Link href="/" className="text-[#3d4f45] hover:text-[#2c6e55]">
             {messages.nav.home}
           </Link>
-          <Link href="/about" className="text-[#3d4f45] hover:text-[#2c6e55]">
+          <Link href="/#about" className="text-[#3d4f45] hover:text-[#2c6e55]">
             {messages.nav.about}
           </Link>
-          <Link href="/vision" className="text-[#3d4f45] hover:text-[#2c6e55]">
+          <Link href="/#vision" className="text-[#3d4f45] hover:text-[#2c6e55]">
             {messages.nav.vision}
           </Link>
           <Link href="/chat" className="text-[#3d4f45] hover:text-[#2c6e55]">

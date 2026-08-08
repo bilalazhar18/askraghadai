@@ -43,12 +43,12 @@ export function ProductCard({ item }: { item: ProductCardItem }) {
         <span className="font-serif text-2xl text-[#c9a962]/80">{title.slice(0, 1)}</span>
       </div>
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="text-lg font-semibold text-[#24332c]">{title}</h3>
-        <p className="luxury-body mt-3 flex-1">{description}</p>
+        <h3 className="text-xl font-bold text-[#24332c]">{title}</h3>
+        <p className="luxury-body text-[1rem] sm:text-[1.05rem] mt-3 flex-1">{description}</p>
         <div className="mt-4 flex items-center justify-end">
           <Link
             href={item.href}
-            className="rounded-full bg-gradient-to-b from-[#2c6e55] to-[#1f5240] px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
+            className="rounded-full bg-gradient-to-b from-[#2c6e55] to-[#1f5240] px-4 py-2 text-sm font-semibold text-white hover:opacity-90 active:scale-95 transition-transform"
           >
             {messages.cards.explore}
           </Link>

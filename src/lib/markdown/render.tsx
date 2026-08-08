@@ -137,7 +137,7 @@ export function buildMarkdownBlocks(
   const flushBulletList = () => {
     if (listItems.length === 0) return;
     blocks.push(
-      <ul key={`list-${blockKey++}`} className="my-2 list-disc space-y-1.5 ps-5">
+      <ul key={`list-${blockKey++}`} className="my-4 list-disc space-y-1.5 ps-5">
         {listItems}
       </ul>,
     );
@@ -150,7 +150,7 @@ export function buildMarkdownBlocks(
       <ol
         key={`olist-${blockKey++}`}
                start={orderedCounter}
-        className="my-2 list-decimal space-y-1.5 ps-5"
+        className="my-4 list-decimal space-y-1.5 ps-5"
       >
         {orderedItems.map((itemContent, idx) => (
           <li key={`oli-${idx}`}>
@@ -246,10 +246,10 @@ export function buildMarkdownBlocks(
       const text = heading[2];
       const cls =
         level === 1
-          ? "mt-3 mb-1.5 text-lg font-semibold text-[#1f5240]"
+          ? "mt-5 mb-3 text-lg font-semibold text-[#1f5240]"
           : level === 2
-            ? "mt-2.5 mb-1 text-base font-semibold text-[#1f5240]"
-            : "mt-2 mb-1 text-[0.95rem] font-semibold text-[#24332c]";
+            ? "mt-4 mb-2 text-base font-semibold text-[#1f5240]"
+            : "mt-3 mb-2 text-[0.95rem] font-semibold text-[#24332c]";
       blocks.push(
         <p key={`h-${blockKey++}`} className={cls}>
           {renderInline(text, `h-${blockKey}`, linkFor)}
@@ -259,7 +259,7 @@ export function buildMarkdownBlocks(
     }
 
     blocks.push(
-      <p key={`p-${blockKey++}`} className="my-1.5 leading-relaxed">
+      <p key={`p-${blockKey++}`} className="my-3 leading-8 text-[1.05rem]">
         {renderInline(trimmed, `p-${blockKey}`, linkFor)}
       </p>,
     );

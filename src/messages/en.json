@@ -3,7 +3,7 @@
   "tagline": "Your intelligent luxury lifestyle assistant",
   "nav": {
     "home": "Home",
-    "chat": "AI Chat",
+    "chat": "Ask Raghad AI",
     "dashboard": "Dashboard",
     "login": "Login",
     "register": "Register",
@@ -101,7 +101,9 @@
     "saveCard": "Save changes",
     "cancelEdit": "Cancel",
     "edit": "Edit",
+    "view": "View",
     "delete": "Delete",
+    "confirmDelete": "Are you sure you want to delete this chat?",
     "saveFailed": "Save failed",
     "docTitle": "Document title",
     "docContent": "Text content",
@@ -152,9 +154,9 @@
     "addFaq": "Add FAQ",
     "syncToKnowledge": "Sync to Knowledge Base",
     "download": "Download",
-    "aiChatsDesc": "View and manage AI conversation histories.",
+    "aiChatsDesc": "View and manage AI conversation histories",
     "personalSettings": "Personal Settings",
-    "personalSettingsDesc": "Manage your account security and preferences."
+    "personalSettingsDesc": "Manage your account security and preferences"
   },
   "auth": {
     "tabsLabel": "Authentication options",
@@ -199,7 +201,7 @@
     "title": "About Us",
     "subtitle": "Raghad AI is your trusted luxury lifestyle companion — blending intelligent guidance with elegant, practical recommendations.",
     "introTitle": "Who we are",
-    "introBody": "Askraghadai.com helps modern users discover fashion, beauty, skincare, home, kids essentials, and travel ideas with confidence. We combine carefully curated knowledge with AI so every conversation feels personal, clear, and useful.",
+    "introBody": "Askraghadai.com helps modern users discover fashion, beauty, skincare, home, kids' essentials, and travel ideas with confidence. We combine carefully curated knowledge with AI so every conversation feels personal, clear, and useful.",
     "missionTitle": "Our Mission",
     "missionBody": "To empower every user with personalized AI guidance, trusted partner offers, and polished bilingual content — so decisions feel easier, smarter, and more refined.",
     "valuesTitle": "What we stand for",

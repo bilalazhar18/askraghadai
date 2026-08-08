@@ -93,16 +93,18 @@ async function persistLocaleServer(locale: Locale) {
 export function AppProviders({
   children,
   initialLocale,
+  initialSettings = {},
 }: {
   children: React.ReactNode;
   initialLocale: Locale;
+  initialSettings?: Record<string, string>;
 }) {
   const router = useRouter();
   const syncedOnMount = useRef(false);
   const [locale, setLocaleState] = useState<Locale>(initialLocale);
   const [region, setRegionState] = useState<Region>("ksa");
   const [messages, setMessages] = useState<Messages>(() =>
-    getMessagesSync(initialLocale),
+    applySettingOverrides(getMessagesSync(initialLocale), initialLocale, initialSettings),
   );
 
   useEffect(() => {
@@ -144,18 +146,9 @@ export function AppProviders({
 
   useEffect(() => {
     const base = getMessagesSync(locale);
-    setMessages(base);
+    setMessages(applySettingOverrides(base, locale, initialSettings));
     applyDocumentDirection(locale);
-
-    fetch("/api/settings")
-      .then((r) => r.json())
-      .then((data: { settings?: Record<string, string> }) => {
-        const overrides = data.settings ?? {};
-        if (Object.keys(overrides).length === 0) return;
-        setMessages((prev) => applySettingOverrides(prev, locale, overrides));
-      })
-      .catch(() => {});
-  }, [locale]);
+  }, [locale, initialSettings]);
 
   const setLocale = useCallback(
     (next: Locale) => {
