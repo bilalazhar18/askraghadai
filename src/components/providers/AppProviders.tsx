@@ -43,13 +43,20 @@ function applySettingOverrides(
 
   if (val("hero.title")) next.hero.taglineShort = val("hero.title")!;
   if (val("hero.subtitle")) next.hero.subtitle = val("hero.subtitle")!;
+  if (val("hero.domain")) next.hero.domain = val("hero.domain")!;
+  if (val("hero.searchPlaceholder")) next.hero.searchPlaceholder = val("hero.searchPlaceholder")!;
+  if (val("hero.searchButton")) next.hero.searchButton = val("hero.searchButton")!;
   if (val("cards.title")) next.cards.title = val("cards.title")!;
   if (val("cards.subtitle")) next.cards.subtitle = val("cards.subtitle")!;
   if (val("faq.title")) next.faq.title = val("faq.title")!;
   if (val("faq.subtitle")) next.faq.subtitle = val("faq.subtitle")!;
+  if (val("about.title")) next.about.title = val("about.title")!;
   if (val("about.subtitle")) next.about.subtitle = val("about.subtitle")!;
   if (val("about.introBody")) next.about.introBody = val("about.introBody")!;
+  if (val("about.introTitle")) next.about.introTitle = val("about.introTitle")!;
+  if (val("about.missionTitle")) next.about.missionTitle = val("about.missionTitle")!;
   if (val("about.missionBody")) next.about.missionBody = val("about.missionBody")!;
+  if (val("vision.title")) next.vision.title = val("vision.title")!;
   if (val("vision.subtitle")) next.vision.subtitle = val("vision.subtitle")!;
   if (val("vision.leadTitle")) next.vision.leadTitle = val("vision.leadTitle")!;
   if (val("vision.leadBody")) next.vision.leadBody = val("vision.leadBody")!;

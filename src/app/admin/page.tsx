@@ -16,9 +16,6 @@ export default function AdminPage() {
   const { messages, locale } = useApp();
   const [allowed, setAllowed] = useState<boolean | null>(null);
   const [stats, setStats] = useState<Stats | null>(null);
-  const [syncing, setSyncing] = useState(false);
-  const [syncMessage, setSyncMessage] = useState("");
-
   const loadStats = () => {
     fetch("/api/admin/stats")
       .then((r) => (r.ok ? r.json() : null))
@@ -33,25 +30,6 @@ export default function AdminPage() {
       })
       .catch(() => setAllowed(false));
   }, []);
-
-  const syncNow = async () => {
-    setSyncing(true);
-    setSyncMessage("");
-    try {
-      const res = await fetch("/api/admin/sheets-sync", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ direction: "pull" }),
-      });
-      const data = await res.json();
-      setSyncMessage(res.ok ? messages.admin.syncDone : data.error || messages.admin.syncFailed);
-      if (res.ok) loadStats();
-    } catch {
-      setSyncMessage(messages.admin.syncFailed);
-    } finally {
-      setSyncing(false);
-    }
-  };
 
   if (allowed === null) {
     return (
@@ -84,17 +62,9 @@ export default function AdminPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 md:px-8">
-      <div className="flex flex-wrap items-start justify-between gap-4 bg-white/60 p-6 rounded-2xl border border-[#ddd0b8]/50 shadow-sm">
-        <div>
-          <h1 className="font-serif text-2xl tracking-wide text-[#2c3e35]">{messages.admin.title}</h1>
-          <p className="mt-2 text-sm text-[#7a8b82]">{messages.admin.subtitle}</p>
-        </div>
-        <div className="text-end">
-          <button type="button" onClick={syncNow} disabled={syncing} className="luxury-btn py-2 px-6">
-            {syncing ? messages.admin.syncing : messages.admin.syncNow}
-          </button>
-          {syncMessage && <p className="mt-2 text-xs text-[#2c6e55]">{syncMessage}</p>}
-        </div>
+      <div className="bg-white/60 p-6 rounded-2xl border border-[#ddd0b8]/50 shadow-sm">
+        <h1 className="font-serif text-2xl tracking-wide text-[#2c3e35]">{messages.admin.title}</h1>
+        <p className="mt-2 text-sm text-[#7a8b82]">{messages.admin.subtitle}</p>
       </div>
 
       {stats && (

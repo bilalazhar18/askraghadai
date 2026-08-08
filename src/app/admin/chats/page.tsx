@@ -27,11 +27,17 @@ export default function AdminChatsPage() {
 
   useEffect(() => {
     if (allowed !== true) return;
-    fetch("/api/conversations")
+    fetch("/api/admin/chats")
       .then((r) => (r.ok ? r.json() : { conversations: [] }))
       .then((d) => setConversations(d.conversations ?? []))
       .finally(() => setFetching(false));
   }, [allowed]);
+
+  const deleteChat = async (id: string) => {
+    if (!confirm(messages.admin?.confirmDelete ?? "Are you sure you want to delete this chat?")) return;
+    setConversations((prev) => prev.filter((c) => c.id !== id));
+    await fetch(`/api/admin/chats/${id}`, { method: "DELETE" });
+  };
 
   if (allowed === null) {
     return (
@@ -91,6 +97,14 @@ export default function AdminChatsPage() {
                     <p className="mt-2 text-[11px] text-[#7a8b82]">
                       {new Date(c.updatedAt).toLocaleDateString(locale === "ar" ? "ar" : "en-US")}
                     </p>
+                    <div className="mt-3 flex gap-3 justify-end items-center">
+                      <Link href={`/admin/chats/${c.id}`} className="text-xs font-semibold text-[#2c6e55] hover:text-[#1f5240] transition">
+                        {messages.admin?.view ?? "View"}
+                      </Link>
+                      <button onClick={() => deleteChat(c.id)} className="text-xs font-semibold text-red-500 hover:text-red-700 transition">
+                        {messages.admin?.delete ?? "Delete"}
+                      </button>
+                    </div>
                   </div>
                 </div>
               </li>

@@ -137,7 +137,7 @@ export function buildMarkdownBlocks(
   const flushBulletList = () => {
     if (listItems.length === 0) return;
     blocks.push(
-      <ul key={`list-${blockKey++}`} dir="auto" className="my-2 list-disc space-y-1.5 ps-5">
+      <ul key={`list-${blockKey++}`} className="my-2 list-disc space-y-1.5 ps-5">
         {listItems}
       </ul>,
     );
@@ -153,7 +153,7 @@ export function buildMarkdownBlocks(
         className="my-2 list-decimal space-y-1.5 ps-5"
       >
         {orderedItems.map((itemContent, idx) => (
-          <li key={`oli-${idx}`} dir="auto">
+          <li key={`oli-${idx}`}>
             {itemContent}
           </li>
         ))}
@@ -202,7 +202,7 @@ export function buildMarkdownBlocks(
       }
       flushOrderedList();
       listItems.push(
-        <li key={`li-${listItems.length}`} dir="auto">
+        <li key={`li-${listItems.length}`}>
           {renderInline(bullet[1], `li-${listItems.length}`, linkFor)}
         </li>,
       );
@@ -212,7 +212,7 @@ export function buildMarkdownBlocks(
     if (boldNumbered) {
       flushBulletList();
       orderedItems.push([
-        <strong key={`oli-${orderedItems.length}-0`} dir="auto" className="font-bold text-[#1f5240]">
+        <strong key={`oli-${orderedItems.length}-0`} className="font-bold text-[#1f5240]">
           {renderInline(boldNumbered[1], `oli-${orderedItems.length}`, linkFor)}
         </strong>,
       ]);
@@ -222,7 +222,7 @@ export function buildMarkdownBlocks(
     if (numbered) {
       flushBulletList();
       orderedItems.push([
-        <span key={`oli-${orderedItems.length}-0`} dir="auto">
+        <span key={`oli-${orderedItems.length}-0`}>
           {renderInline(numbered[1], `oli-${orderedItems.length}`, linkFor)}
         </span>,
       ]);
@@ -251,7 +251,7 @@ export function buildMarkdownBlocks(
             ? "mt-2.5 mb-1 text-base font-semibold text-[#1f5240]"
             : "mt-2 mb-1 text-[0.95rem] font-semibold text-[#24332c]";
       blocks.push(
-        <p key={`h-${blockKey++}`} dir="auto" className={cls}>
+        <p key={`h-${blockKey++}`} className={cls}>
           {renderInline(text, `h-${blockKey}`, linkFor)}
         </p>,
       );
@@ -259,7 +259,7 @@ export function buildMarkdownBlocks(
     }
 
     blocks.push(
-      <p key={`p-${blockKey++}`} dir="auto" className="my-1.5 leading-relaxed">
+      <p key={`p-${blockKey++}`} className="my-1.5 leading-relaxed">
         {renderInline(trimmed, `p-${blockKey}`, linkFor)}
       </p>,
     );
