@@ -47,3 +47,13 @@ export async function POST(request: Request) {
 
   return NextResponse.json({ product });
 }
+
+export async function DELETE() {
+  const admin = await getAdminUser();
+  if (!admin) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
+  await prisma.product.deleteMany({});
+  invalidateCatalogCache();
+
+  return NextResponse.json({ success: true });
+}

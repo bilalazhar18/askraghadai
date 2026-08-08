@@ -20,6 +20,7 @@ export default function AdminProductsPage() {
   const { messages, locale } = useApp();
   const [products, setProducts] = useState<Product[]>([]);
   const [error, setError] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const load = () => {
     fetch("/api/admin/products")
@@ -31,6 +32,23 @@ export default function AdminProductsPage() {
   useEffect(() => {
     load();
   }, [messages.admin.unauthorized]);
+
+  const handleDeleteAll = async () => {
+    if (!confirm(locale === "ar" ? "هل أنت متأكد أنك تريد حذف جميع المنتجات نهائياً؟ هذا الإجراء لا يمكن التراجع عنه." : "Are you sure you want to permanently delete all products? This action cannot be undone.")) return;
+    setIsDeleting(true);
+    try {
+      const res = await fetch("/api/admin/products", { method: "DELETE" });
+      if (res.ok) {
+        setProducts([]);
+      } else {
+        setError("Failed to delete products");
+      }
+    } catch (e) {
+      setError("Error deleting products");
+    } finally {
+      setIsDeleting(false);
+    }
+  };
 
   return (
     <>
@@ -50,11 +68,20 @@ export default function AdminProductsPage() {
           {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
         </section>
 
-        <p className="mt-8 text-xs text-[#7a8b82]">
-          {locale === "ar"
-            ? `${products.filter((p) => p.active).length} منتج ظاهر · ${products.filter((p) => !p.active).length} مخفي`
-            : `${products.filter((p) => p.active).length} live · ${products.filter((p) => !p.active).length} hidden`}
-        </p>
+        <div className="mt-8 flex items-center justify-between">
+          <p className="text-xs text-[#7a8b82]">
+            {locale === "ar"
+              ? `${products.filter((p) => p.active).length} منتج ظاهر · ${products.filter((p) => !p.active).length} مخفي`
+              : `${products.filter((p) => p.active).length} live · ${products.filter((p) => !p.active).length} hidden`}
+          </p>
+          <button
+            onClick={handleDeleteAll}
+            disabled={isDeleting || products.length === 0}
+            className="rounded-md bg-red-50 px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-100 disabled:opacity-50"
+          >
+            {isDeleting ? "..." : (locale === "ar" ? "حذف الكل" : "Delete All Products")}
+          </button>
+        </div>
 
         <ul className="mt-3 space-y-3">
           {products.map((p) => (

@@ -41,7 +41,7 @@ export function ensureVectorTable(): Promise<boolean> {
   if (!tableReady) {
     tableReady = (async () => {
       try {
-        await prisma.$executeRawUnsafe(`CREATE EXTENSION IF NOT EXISTS vector`);
+        // Extension is already enabled on the database, running CREATE EXTENSION over pooler fails.
         await prisma.$executeRawUnsafe(
           `CREATE TABLE IF NOT EXISTS ${TABLE} (
              "productId"   TEXT PRIMARY KEY,

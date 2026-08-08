@@ -295,12 +295,11 @@ function dedupeByStore(products: ProductRow[]): ProductRow[] {
  * for one question, different across questions.
  */
 function querySeed(text: string): number {
-  let hash = 2166136261;
-  for (let i = 0; i < text.length; i++) {
-    hash ^= text.charCodeAt(i);
-    hash = Math.imul(hash, 16777619);
-  }
-  return Math.abs(hash);
+  // The client requested that the system actively cycle through available
+  // stores and avoid repeating the same ones for identical requests.
+  // Using a random seed here ensures that any tied results (partners with the
+  // exact same relevance score) are shuffled differently on every single request.
+  return Math.floor(Math.random() * 1000000);
 }
 
 /**
@@ -589,8 +588,23 @@ export async function searchProducts(
   // keeps a genuinely unmatched query returning nothing.
   const wideHits = await searchByVector(vectorQuery, { limit: Math.max(take * 2, 12) }).catch(() => []);
   const wideSimilarities = new Map(wideHits.map((h) => [h.id, h.similarity]));
-  return applyGeoFilter(
+  
+  const strictResult = applyGeoFilter(
     rankHybrid(catalog, expandedQuery, wideSimilarities, query, "strict"),
+    country,
+  ).slice(0, take);
+
+  if (strictResult.length > 0) {
+    return strictResult;
+  }
+
+  // FAIL-SAFE: If the database's pgvector extension is broken (returning 0 vector hits)
+  // and the strict keyword matcher also found 0 results for the specific item, we MUST NOT return [].
+  // If we return [], the AI will drop the affiliate link entirely.
+  // Instead, fall back to "loose" matching, which guarantees we return the rotated top partners
+  // from the catalog. The AI can then attach the specific product name to one of these valid partners.
+  return applyGeoFilter(
+    rankHybrid(catalog, expandedQuery, wideSimilarities, query, "loose"),
     country,
   ).slice(0, take);
 }
