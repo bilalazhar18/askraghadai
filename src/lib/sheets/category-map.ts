@@ -73,7 +73,7 @@ export function inferCategoryId(key: string): string | undefined {
   if (/beauty|perfume|fragrance|makeup|make-up|cosmetic|personal care|pharmacy|wellness|skincare|skin care|body care|hair care/.test(key)) {
     return "beauty";
   }
-  if (/fashion|apparel|clothing|clothes|style|abaya|wear|footwear|shoe|jewel/.test(key)) return "fashion";
+  if (/fashion|apparel|clothing|clothes|style|abaya|wear|footwear|shoe|jewel|shein/.test(key)) return "fashion";
   if (/kitchen|home|living|coffee|electronic|appliance|lifestyle|decor|furniture/.test(key)) return "home";
   return undefined;
 }

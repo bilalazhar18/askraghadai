@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
 import { listActiveCategoryCards } from "@/lib/category-cards/store";
 import { DEFAULT_CATEGORY_CARDS } from "@/lib/category-cards/defaults";

@@ -31,7 +31,7 @@ export function AboutVisionSection() {
         </div>
 
         {/* Vision Block */}
-        <div id="vision" className="space-y-6 md:space-y-8 pt-8 border-t border-[rgba(201,169,98,0.3)] scroll-mt-24">
+        <div id="vision" className="space-y-6 md:space-y-8 pt-4 scroll-mt-24">
           <div className="text-center">
             <h2 className="luxury-heading-section text-3xl md:text-4xl">{messages.vision.title}</h2>
             <p className="mx-auto mt-4 max-w-3xl text-lg text-gray-700 md:text-xl font-medium">
@@ -44,8 +44,8 @@ export function AboutVisionSection() {
               <h3 className="font-serif text-[1.35rem] sm:text-xl font-bold text-[#1f4140] mb-3">{messages.vision.leadTitle}</h3>
               <p className="text-[1.05rem] text-[#3d4f45] leading-8 sm:leading-9 whitespace-pre-wrap break-words">{messages.vision.leadBody}</p>
             </div>
-            <div className="luxury-card p-6 sm:p-8 lg:p-10 shadow-sm hover:shadow-md transition-shadow bg-gradient-to-br from-[#ffffff] to-[#faf6ef]">
-              <h3 className="font-serif text-[1.35rem] sm:text-xl font-bold text-[#c9a962] mb-3">{messages.vision.futureTitle}</h3>
+            <div className="luxury-card p-6 sm:p-8 lg:p-10 shadow-sm hover:shadow-md transition-shadow">
+              <h3 className="font-serif text-[1.35rem] sm:text-xl font-bold text-[#1f4140] mb-3">{messages.vision.futureTitle}</h3>
               <p className="text-[1.05rem] text-[#3d4f45] leading-8 sm:leading-9 whitespace-pre-wrap break-words">{messages.vision.futureBody}</p>
             </div>
             <div className="luxury-card p-6 sm:p-8 lg:p-10 shadow-sm hover:shadow-md transition-shadow">

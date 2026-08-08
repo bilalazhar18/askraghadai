@@ -48,7 +48,7 @@ export function ProductCard({ item }: { item: ProductCardItem }) {
         <div className="mt-4 flex items-center justify-end">
           <Link
             href={item.href}
-            className="rounded-full bg-gradient-to-b from-[#2c6e55] to-[#1f5240] px-4 py-2 text-sm font-semibold text-white hover:opacity-90 active:scale-95 transition-transform"
+            className="rounded-full bg-gradient-to-b from-[#2c6e55] to-[#1f5240] px-4 py-2 text-sm font-semibold text-white shadow-sm hover:scale-105 hover:shadow-md active:scale-95 transition-all"
           >
             {messages.cards.explore}
           </Link>
