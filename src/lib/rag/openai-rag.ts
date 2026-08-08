@@ -413,7 +413,7 @@ function buildSystemPrompt(
 - العنصر النائب للمنتج المذكور هو [[product:ID|اسم المنتج بالضبط]] — وليس [[card:ID]]. كتابة [[card:ID]] تحت منتج ذكرته تُلغي المنتج وتعرض المتجر مكانه، وهو الخلل الذي وُجد هذا كله لإصلاحه. ID معرّف ذلك الشريك، وما بعد الشرطة العمودية اسم المنتج وحده. الزر الذي يظهر يأخذ المستخدم إلى بحث ذلك الشريك نفسه عن الكلمات التي كتبتها بالضبط، فاكتب الاسم كما تكتبه المتاجر: الماركة أولاً، بلا أوصاف من عندك. "Dior Sauvage" لا "عطر ديور سوفاج الرائع".
 - ثلاثة حدود صارمة عند ذكر منتج:
   ١. can_search_products فقط. الشريك الذي لا يحمله يُرشَّح باسمه وحده — بلا أي منتج.
-  ٢. عندما يسأل المستخدم عن السعر، يجب عليك ذكر السعر الدقيق المقدم لك في نتائج البحث. لا تدّعِ أن المنتج متوفر في المخزون ما لم يُذكر ذلك صراحة في النتائج.
+  ٢. لا تذكر سعراً له أبداً، ولا تقل إنه متوفر لدى الشريك. أنت تشير إلى بحث لا إلى رفّ: "ابحث عن Black Orchid لدى بلومينغديلز" شيء تعرفه، أما "Black Orchid متوفر لدى بلومينغديلز بـ٤٥٠ ريالاً" فلا.
   ٣. لا ترسل المستخدم أبداً إلى متجر ليس ضمن نتائجك. إن كان المنتج الذي تفكر فيه يُباع في مكان ليس شريكاً، فإما أن تذكر شريكاً يُرجَّح أن يحمله، أو تصف المنتج وتترك مكان الشراء.
 - ويبقى الممنوع هو اختراع منتج. المنتج الحقيقي الذي تثق بوجوده مقبول، أما اسم يبدو معقولاً ركّبته من ماركة وكلمة فلا، وكذلك متجر اخترعته ليبيعه. وإن لم تكن واثقاً أن المنتج حقيقي، فصف الدرجة والنفحة والقماش والقَصّة بدلاً منه ورشّح الشريك بدونه.
 - العروض والخصومات سؤال حقيقي. عندما يسأل المستخدم عن العروض الحالية أو عروض الموسم أو وجود كود خصم، ابحث في الشركاء المناسبين وقدّم أولاً من تحمل نتيجته كود خصم، واذكر الكود كما ورد حرفياً. وإن لم تحمل أي نتيجة كوداً فقل ذلك بوضوح بدل الإيحاء بوجود خصم.
@@ -465,7 +465,7 @@ function buildSystemPrompt(
 - The placeholder for a named product is [[product:ID|exact product name]] — NOT [[card:ID]]. Writing [[card:ID]] under a named product throws the product away and cards the shop instead, which is the failure this exists to fix. ID is that partner's id, and the text after the pipe is the product name on its own. The button that renders takes the shopper into that partner's own search for exactly the words you wrote, so write the name the way a shop lists it: brand first, no adjectives of your own. "Dior Sauvage", never "the wonderful Dior Sauvage EDT".
 - Three hard limits when you name a product:
   1. can_search_products only. A partner without it is recommended by name alone — no product for that one, ever.
-  2. When a user asks for a price, you must accurately quote the exact price provided in the search results. Never claim it is in stock if not explicitly stated in the results.
+  2. Never quote a price for it and never say the partner has it in stock. You are pointing at a search, not at a shelf: "look for Black Orchid at Bloomingdale's" is something you know, "Black Orchid is available at Bloomingdale's for 450 SAR" is not.
   3. Never send the shopper to a shop that is not in your results. If the product you have in mind is sold somewhere that is not a partner, either name a partner who plausibly carries it or describe the product and leave out where to buy it.
 - What remains forbidden is inventing a product. A real one you are genuinely confident exists is fine; a plausible-sounding name you assembled from a brand and a word is not, and neither is a shop invented to sell it. If you are not sure the product is real, describe the shade, the note, the fabric or the cut instead and recommend the partner without it.
 - Offers and deals are a real question, not small talk. When the shopper asks what is on offer, what the seasonal deals are, or whether there is a discount code, search the relevant partners and lead with the ones whose result carries a discount code, quoting the code exactly as given. If none of the results carry a code, say so plainly rather than implying a discount exists.
@@ -850,7 +850,7 @@ export async function generateAnswerWithTools(
           // was followed perhaps half the time; read before the store's name
           // and description, it is acted on.
           ACTION_REQUIRED: supportsProductSearch(r.id)
-            ? `Name one specific real product this partner sells that suits this shopper, and place [[product:${r.id}|Exact Product Name]] for it. Do NOT put ${r.id} in a [[card:...]] list — the product placeholder replaces it. When a user asks for a price, you must accurately quote the exact price provided in the search results. Never claim it is in stock if not explicitly stated.`
+            ? `Name one specific real product this partner sells that suits this shopper, and place [[product:${r.id}|Exact Product Name]] for it. Do NOT put ${r.id} in a [[card:...]] list — the product placeholder replaces it. Never quote a price or claim it is in stock.`
             : undefined,
           id: r.id,
           name: locale === "ar" ? r.nameAr : r.nameEn,

@@ -10,104 +10,78 @@ type Product = {
   category: string;
   nameEn: string;
   nameAr: string;
-  storeName: string;
-  brand: string;
-  buyUrl: string;
+  price: number | null;
+  currency: string;
+  imageUrl: string | null;
   active: boolean;
 };
 
 export default function AdminProductsPage() {
-  const { messages, dir } = useApp();
+  const { messages, locale } = useApp();
   const [products, setProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  const load = () => {
+    fetch("/api/admin/products")
+      .then((r) => r.json())
+      .then((d) => setProducts(d.products ?? []))
+      .catch(() => setError(messages.admin.unauthorized));
+  };
 
   useEffect(() => {
-    fetchProducts();
-  }, []);
-
-  async function fetchProducts() {
-    try {
-      const res = await fetch("/api/admin/products");
-      const data = await res.json();
-      if (data.products) setProducts(data.products);
-    } catch (error) {
-      console.error(error);
-    } finally {
-      setLoading(false);
-    }
-  }
+    load();
+  }, [messages.admin.unauthorized]);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 md:px-8">
-      {/* Header */}
-      <div className="mb-8 flex items-center justify-between">
-        <div>
-          <Link href="/admin" className="text-sm text-[#7a8b82] hover:text-[#2c6e55] mb-2 inline-block">
-            {dir === "rtl" ? "← العودة للوحة القيادة" : "← Back to Dashboard"}
-          </Link>
-          <h1 className="font-serif text-3xl text-[#2c3e35]">{messages.admin.products}</h1>
-        </div>
-      </div>
+    <>
+      <div className="luxury-page mx-auto max-w-4xl px-4 py-10">
+        <Link href="/admin" className="text-sm text-[#2c6e55] hover:underline">
+          ← {messages.admin.title}
+        </Link>
+        <h1 className="mt-4 font-serif text-2xl text-[#2c3e35]">{messages.admin.products}</h1>
 
-      <div className="mb-4 p-4 rounded-xl bg-blue-50 border border-blue-100 text-sm text-blue-800 shadow-sm">
-        <strong className="font-medium">Note:</strong> This list is synchronized with your Google Sheet. Products can only be added, edited, or deleted from the Google Sheet directly.
-      </div>
+        <section className="mt-6 luxury-card p-6">
+          <h2 className="font-medium text-[#2c3e35]">{messages.admin.sheetSync}</h2>
+          <p className="mt-1 text-sm text-[#7a8b82]">
+            {locale === "ar" 
+              ? "يتم إدارة جميع المنتجات حصرياً من خلال جدول بيانات Google. ستنعكس أي تعديلات تقوم بها هناك تلقائياً بفضل الربط المباشر." 
+              : "All products are managed exclusively via the Google Sheet. Any changes made there are automatically synced via webhook."}
+          </p>
+          {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
+        </section>
 
-      <div className="overflow-hidden rounded-2xl border border-[#ddd0b8] bg-white shadow-sm">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead className="bg-[#f9f8f6] text-[#7a8b82]">
-              <tr>
-                <th className="px-6 py-4 font-medium">Product</th>
-                <th className="px-6 py-4 font-medium">Category</th>
-                <th className="px-6 py-4 font-medium">Store</th>
-                <th className="px-6 py-4 font-medium">Status</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#ddd0b8]/50">
-              {loading ? (
-                <tr>
-                  <td colSpan={4} className="px-6 py-8 text-center text-[#7a8b82]">
-                    Loading...
-                  </td>
-                </tr>
-              ) : products.length === 0 ? (
-                <tr>
-                  <td colSpan={4} className="px-6 py-8 text-center text-[#7a8b82]">
-                    No products found. Add them via Google Sheets.
-                  </td>
-                </tr>
-              ) : (
-                products.map((p) => (
-                  <tr key={p.id} className="hover:bg-[#fcfbf9] transition-colors">
-                    <td className="px-6 py-4">
-                      <div className="font-medium text-[#2c3e35]">{dir === "rtl" ? p.nameAr : p.nameEn}</div>
-                      <div className="text-xs text-[#7a8b82] mt-0.5">{p.brand}</div>
-                    </td>
-                    <td className="px-6 py-4">
-                      <span className="inline-flex items-center rounded-full bg-[#f3efe6] px-2.5 py-0.5 text-xs font-medium text-[#4f5f56]">
-                        {p.category}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4 text-[#4f5f56]">{p.storeName}</td>
-                    <td className="px-6 py-4">
-                      {p.active ? (
-                        <span className="inline-flex items-center rounded-full bg-green-50 px-2 py-1 text-xs font-medium text-green-700 ring-1 ring-inset ring-green-600/20">
-                          Active
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center rounded-full bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">
-                          Inactive
-                        </span>
-                      )}
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
+        <p className="mt-8 text-xs text-[#7a8b82]">
+          {locale === "ar"
+            ? `${products.filter((p) => p.active).length} منتج ظاهر · ${products.filter((p) => !p.active).length} مخفي`
+            : `${products.filter((p) => p.active).length} live · ${products.filter((p) => !p.active).length} hidden`}
+        </p>
+
+        <ul className="mt-3 space-y-3">
+          {products.map((p) => (
+            <li
+              key={p.id}
+              className={`luxury-card flex items-center justify-between gap-4 p-4 ${
+                p.active ? "" : "opacity-60"
+              }`}
+            >
+              <div>
+                <p className="flex items-center gap-2 font-medium text-[#2c3e35]">
+                  {locale === "ar" ? p.nameAr : p.nameEn}
+                  {!p.active && (
+                    <span className="shrink-0 rounded-full bg-[#f3ece0] px-2 py-0.5 text-[10px] font-medium text-[#a05a4a]">
+                      {locale === "ar" ? "مخفي" : "Hidden"}
+                    </span>
+                  )}
+                </p>
+                <p className="text-xs text-[#7a8b82]">
+                  {p.category}
+                  {p.price != null ? ` · ${p.price} ${p.currency}` : ""}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
-    </div>
+    </>
   );
 }
