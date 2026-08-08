@@ -127,12 +127,13 @@ export function LuxuryHome() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={messages.hero.searchPlaceholder}
-                className="w-full bg-transparent text-base font-medium text-[#3d4f45] outline-none placeholder:text-[#5f6d63] sm:text-lg"
+                className="min-w-0 flex-1 bg-transparent text-sm font-medium text-[#3d4f45] outline-none placeholder:text-[#5f6d63] sm:text-lg"
                 dir={dir}
               />
               <button
                 type="submit"
-                className="shrink-0 rounded-full bg-gradient-to-b from-[#2c6e55] to-[#1f5240] px-5 py-2.5 text-base font-semibold text-white shadow-[0_2px_10px_rgba(31,82,64,0.4)] transition hover:from-[#337d61] hover:to-[#24614b] md:px-6 md:py-3"
+                translate="no"
+                className="shrink-0 rounded-full bg-gradient-to-b from-[#2c6e55] to-[#1f5240] px-4 py-2 text-sm font-semibold text-white shadow-[0_2px_10px_rgba(31,82,64,0.4)] transition hover:from-[#337d61] hover:to-[#24614b] sm:px-5 sm:py-2.5 sm:text-base md:px-6 md:py-3"
               >
                 {messages.hero.searchButton}
               </button>

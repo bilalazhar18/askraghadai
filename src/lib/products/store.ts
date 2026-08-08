@@ -320,12 +320,15 @@ function rotateTies<T>(entries: { item: T; score: number }[], seed: number): T[]
   let i = 0;
   while (i < entries.length) {
     let j = i;
-    // Scores are floats; compare at a resolution where "the same" is meaningful.
-    while (j < entries.length && Math.abs(entries[j].score - entries[i].score) < 0.005) j++;
+    // Group stores that have very similar relevance scores (within 0.05 of each other)
+    // This creates a "tier" of highly relevant stores rather than strict exact ties.
+    while (j < entries.length && Math.abs(entries[j].score - entries[i].score) < 0.05) j++;
     const group = entries.slice(i, j);
-    const offset = group.length > 1 ? seed % group.length : 0;
-    for (let k = 0; k < group.length; k++) {
-      out.push(group[(k + offset) % group.length].item);
+    
+    // Dynamically shuffle this tier of stores on every query to ensure high variety
+    const shuffled = [...group].sort(() => Math.random() - 0.5);
+    for (let k = 0; k < shuffled.length; k++) {
+      out.push(shuffled[k].item);
     }
     i = j;
   }
